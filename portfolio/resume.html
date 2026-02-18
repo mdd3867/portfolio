@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Resume — Dilshad Hussain</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;line-height:1.4;padding:28px;max-width:800px;margin:auto}
+    h1{margin-bottom:4px}
+    .muted{color:#374151}
+    .section{margin-top:18px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:#f1f5f9;padding:6px 10px;border-radius:999px;color:#0f172a}
+  </style>
+</head>
+<body>
+  <main>
+    <div style="max-width:900px;margin:18px auto;padding:12px;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+        <button id="downloadBtn" class="btn" style="padding:10px 14px;border-radius:8px;background:#38bdf8;border:0;color:#04233b;cursor:pointer">Download PDF</button>
+        <span style="color:#6b7280;font-size:0.95rem">If a single PDF is not available the Print → Save as PDF option will work.</span>
+      </div>
+      <img src="assets/DilshadCV_00001.jpg" alt="CV page 1" style="width:100%;display:block;margin-bottom:12px;border:1px solid #e6eef6" />
+      <img src="assets/DilshadCV_00002.jpg" alt="CV page 2" style="width:100%;display:block;margin-bottom:12px;border:1px solid #e6eef6" />
+      <p style="color:#6b7280;font-size:0.95rem;margin-top:8px;">Tip: To create a single PDF, open this page in your browser and choose Print → Save as PDF.</p>
+    </div>
+  </main>
+  <script>
+    // Try to fetch resume.pdf; if available, make the button download it. Otherwise fallback to print.
+    (function(){
+      const btn = document.getElementById('downloadBtn');
+      if(!btn) return;
+      fetch('resume.pdf', { method: 'HEAD' }).then(res => {
+        if (res.ok) {
+          // create a link to download
+          const a = document.createElement('a');
+          a.href = 'resume.pdf';
+          a.download = 'DilshadHussain_Resume.pdf';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          btn.addEventListener('click', () => a.click());
+        } else {
+          btn.addEventListener('click', () => window.print());
+        }
+      }).catch(() => {
+        btn.addEventListener('click', () => window.print());
+      });
+    })();
+  </script>
+</body>
+</html>

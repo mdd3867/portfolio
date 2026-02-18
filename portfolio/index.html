@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Dilshad Hussain — Full Stack Developer. Portfolio showcasing projects, skills and contact information."/>
+  <title>Dilshad Hussain — Portfolio</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#hero">Dilshad Hussain</a>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">☰</button>
+      <ul id="navMenu" class="nav-menu">
+        <li><a href="#about" data-tooltip="About me">About</a></li>
+        <li><a href="#projects" data-tooltip="See my projects">Projects</a></li>
+        <li><a href="#skills" data-tooltip="My key skills">Skills</a></li>
+        <li><a href="#contact" data-tooltip="Get in touch">Contact</a></li>
+        <li><a class="cta" href="#contact" data-tooltip="Hire me">Hire Me</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="hero" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Hi, I'm Dilshad.</h1>
+        <p class="lead">Full Stack Developer — React · Node · MongoDB · Java · C++</p>
+        <p>I build accessible, responsive web apps and AI-powered tools with clean UX.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#projects" data-tooltip="Jump to Projects">See Projects</a>
+          <a class="btn btn-outline" href="mailto:mdd3867@gmail.com" data-tooltip="Open your email client">Email Me</a>
+          <!-- Resume: opens the resume viewer which displays images stored in assets/ -->
+          <a class="btn btn-ghost" href="resume.html" target="_blank" rel="noopener" data-tooltip="View or download my CV">Resume</a>
+        </div>
+        <div class="contact-info" style="margin-top:12px">
+          <span class="muted">Email: <a href="mailto:mdd3867@gmail.com">mdd3867@gmail.com</a></span>
+          <span class="muted" style="margin-left:12px">Phone: <a href="tel:+916299721302">+91 6299721302</a></span>
+          <span class="muted" style="margin-left:12px">LinkedIn: <a href="https://www.linkedin.com/in/dilshad-hussain-b304a429b/" target="_blank" rel="noopener">/in/dilshad-hussain</a></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Use the WhatsApp image from assets as the hero photo (existing file in assets) -->
+        <picture>
+          <source srcset="assets/WhatsApp%20Image%202026-02-11%20at%2015.35.42.jpeg" type="image/jpeg">
+          <img src="assets/WhatsApp%20Image%202026-02-11%20at%2015.35.42.jpeg" alt="Dilshad Hussain" class="avatar" width="160" height="160" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section container">
+      <h2>About</h2>
+      <p>I am a Computer Science student at LPU focused on building full-stack applications and tooling that solve real problems. I enjoy learning new technologies and improving user experiences through thoughtful design and solid engineering.</p>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2>Selected Projects</h2>
+      <div class="grid projects-grid">
+        <article class="project-card" data-title="AI Language Tutor" data-tooltip="React · Node · MongoDB · OpenAI">
+          <h3>AI Personalized Language Tutor</h3>
+          <p>Adaptive learning app with quizzes and progress tracking. Built with React and Node.</p>
+          <p class="muted">Tech: React · Node · Express · MongoDB · OpenAI</p>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener" data-tooltip="View source on GitHub">GitHub</a>
+            <a href="#" target="_blank" rel="noopener" data-tooltip="Open live demo">Live</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-title="Smart Step" data-tooltip="PHP · MySQL · Tailwind">
+          <h3>Smart Step Application</h3>
+          <p>Automated tracking system for logistics and reports.</p>
+          <p class="muted">Tech: PHP · MySQL · Tailwind</p>
+          <div class="project-links">
+            <a href="#" data-tooltip="View source on GitHub">GitHub</a>
+            <a href="#" data-tooltip="Open live demo">Live</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-title="Job Tracker" data-tooltip="React · Node · MongoDB">
+          <h3>Job Tracker</h3>
+          <p>Full-stack job application tracker with search and filters.</p>
+          <p class="muted">Tech: React · Node · MongoDB</p>
+          <div class="project-links">
+            <a href="#" data-tooltip="View source on GitHub">GitHub</a>
+            <a href="#" data-tooltip="Open live demo">Live</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        <span>JavaScript</span>
+        <span>React</span>
+        <span>Node.js</span>
+        <span>MongoDB</span>
+        <span>Java</span>
+        <span>C++</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>Tailwind</span>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <p>If you'd like to work together or have any questions, send me a message.</p>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Send</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+        </div>
+        <p id="formResult" class="muted" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Dilshad Hussain — built with care.</p>
+      <div class="footer-links">
+        <a href="https://github.com/mdd3867" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dilshad-hussain-b304a429b/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
